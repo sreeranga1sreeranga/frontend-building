@@ -1,0 +1,344 @@
+﻿/* Resume Analyser — Modern Dashboard Theme */
+
+.dashboard-page,
+.app-content .dashboard-page,
+.dashboard-state-page {
+  background: #f5f7fc !important;
+  color: #24324b !important;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  padding: 42px 48px;
+}
+
+.dashboard-eyebrow,
+.dashboard-section-label {
+  color: #4f46e5 !important;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-hero h1 {
+  color: #172554 !important;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+}
+
+.dashboard-subtitle {
+  color: #64748b !important;
+}
+
+.dashboard-primary-action,
+.dashboard-retry {
+  background: #4f46e5 !important;
+  color: #fff !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(79,70,229,.18);
+}
+
+.dashboard-primary-action:hover,
+.dashboard-retry:hover {
+  background: #4338ca !important;
+}
+
+.dashboard-stat-card,
+.dashboard-stat-highlight,
+.dashboard-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(15,23,42,.045);
+}
+
+.dashboard-stat-card:hover,
+.dashboard-action-card:hover {
+  border-color: #c7d2fe !important;
+  box-shadow: 0 12px 28px rgba(79,70,229,.09);
+}
+
+.dashboard-stat-highlight {
+  background: linear-gradient(145deg,#eef2ff,#ffffff 65%) !important;
+}
+
+.dashboard-stat-icon,
+.dashboard-action-card > span,
+.dashboard-file-icon {
+  background: #eef2ff !important;
+  color: #4f46e5 !important;
+}
+
+.dashboard-stat-status {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.dashboard-stat-card > strong,
+.dashboard-score-number strong,
+.dashboard-panel-heading h2,
+.dashboard-score-ring-inner strong,
+.dashboard-score-details strong,
+.dashboard-match-score strong,
+.dashboard-match-information h3,
+.dashboard-analysis-file strong,
+.dashboard-analysis-scores strong,
+.dashboard-action-card strong,
+.dashboard-match-average strong,
+.dashboard-empty h3 {
+  color: #172554 !important;
+}
+
+.dashboard-stat-card > p,
+.dashboard-stat-card .dashboard-score-number + p,
+.dashboard-score-number span,
+.dashboard-score-details span,
+.dashboard-score-details p,
+.dashboard-match-information p,
+.dashboard-match-information small,
+.dashboard-analysis-file span,
+.dashboard-analysis-scores span,
+.dashboard-action-card p,
+.dashboard-match-average span,
+.dashboard-empty p,
+.dashboard-state-page p {
+  color: #64748b !important;
+}
+
+.dashboard-panel-heading > a,
+.dashboard-text-link {
+  color: #4f46e5 !important;
+}
+
+.dashboard-panel-heading > a:hover,
+.dashboard-text-link:hover {
+  color: #3730a3 !important;
+}
+
+.dashboard-score-ring {
+  background: conic-gradient(
+    #4f46e5 0deg,
+    #4f46e5 var(--score),
+    #e2e8f0 var(--score),
+    #e2e8f0 360deg
+  ) !important;
+}
+
+.dashboard-score-ring-inner {
+  background: #ffffff !important;
+}
+
+.dashboard-progress-track {
+  background: #e2e8f0;
+}
+
+.dashboard-progress-track > span {
+  background: linear-gradient(90deg,#4f46e5,#818cf8);
+}
+
+.dashboard-match-score {
+  border-color: #c7d2fe !important;
+  background: #eef2ff !important;
+}
+
+.dashboard-match-score span {
+  color: #4f46e5 !important;
+}
+
+.dashboard-match-badge {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-radius: 6px;
+}
+
+.dashboard-empty-icon {
+  border-color: #e2e8f0;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.dashboard-secondary-action {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.dashboard-secondary-action:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  color: #4338ca;
+}
+
+.dashboard-analysis-row,
+.dashboard-match-average {
+  border-color: #e2e8f0;
+}
+
+.dashboard-action-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  border-radius: 12px;
+}
+
+.dashboard-action-card:hover {
+  background: #f8faff !important;
+}
+
+.dashboard-action-card b {
+  color: #94a3b8;
+}
+
+.dashboard-loader {
+  border-color: #e2e8f0;
+  border-top-color: #4f46e5;
+}
+
+.dashboard-error-symbol {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-page {
+    padding: 24px 16px;
+  }
+
+  .dashboard-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .dashboard-grid,
+  .dashboard-lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-score-area,
+  .dashboard-best-match {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 440px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode Dashboard Overrides */
+html[data-theme='dark'] .dashboard-page,
+html[data-theme='dark'] .app-content .dashboard-page,
+html[data-theme='dark'] .dashboard-state-page {
+  background: #0b1020 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .dashboard-eyebrow,
+html[data-theme='dark'] .dashboard-section-label {
+  color: #818cf8 !important;
+}
+
+html[data-theme='dark'] .dashboard-hero h1,
+html[data-theme='dark'] .dashboard-stat-card > strong,
+html[data-theme='dark'] .dashboard-score-number strong,
+html[data-theme='dark'] .dashboard-panel-heading h2,
+html[data-theme='dark'] .dashboard-score-ring-inner strong,
+html[data-theme='dark'] .dashboard-score-details strong,
+html[data-theme='dark'] .dashboard-panel h2,
+html[data-theme='dark'] .dashboard-panel h3,
+html[data-theme='dark'] .dashboard-panel strong {
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-subtitle,
+html[data-theme='dark'] .dashboard-stat-card > span,
+html[data-theme='dark'] .dashboard-panel-heading p,
+html[data-theme='dark'] .dashboard-score-details p,
+html[data-theme='dark'] .dashboard-score-ring-inner span,
+html[data-theme='dark'] .dashboard-panel p,
+html[data-theme='dark'] .dashboard-panel small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .dashboard-stat-card,
+html[data-theme='dark'] .dashboard-stat-highlight,
+html[data-theme='dark'] .dashboard-panel {
+  background: #131c31 !important;
+  border-color: #26324d !important;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-stat-highlight {
+  background: linear-gradient(145deg, rgba(79, 70, 229, 0.22), #131c31 70%) !important;
+}
+
+html[data-theme='dark'] .dashboard-stat-icon,
+html[data-theme='dark'] .dashboard-action-card > span,
+html[data-theme='dark'] .dashboard-file-icon {
+  background: rgba(79, 70, 229, 0.22) !important;
+  color: #a5b4fc !important;
+}
+
+html[data-theme='dark'] .dashboard-stat-status {
+  background: #19243d !important;
+  border-color: #2b3957 !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .dashboard-score-ring,
+html[data-theme='dark'] .dashboard-score-ring-inner,
+html[data-theme='dark'] .dashboard-panel [class*="ring"],
+html[data-theme='dark'] .dashboard-panel [class*="circle"] {
+  background: #131c31 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-panel [class*="ring"] strong,
+html[data-theme='dark'] .dashboard-panel [class*="circle"] strong,
+html[data-theme='dark'] .dashboard-score-ring-inner strong {
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-panel [class*="ring"] span,
+html[data-theme='dark'] .dashboard-panel [class*="circle"] span,
+html[data-theme='dark'] .dashboard-score-ring-inner span {
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .dashboard-action-card,
+html[data-theme='dark'] .dashboard-panel a[class*="card"],
+html[data-theme='dark'] .dashboard-panel button[class*="card"],
+html[data-theme='dark'] .dashboard-panel > div > div[style*="background"] {
+  background: #19243d !important;
+  border-color: #2b3957 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-action-card:hover {
+  background: #1e2c4b !important;
+  border-color: #4f46e5 !important;
+}
+html[data-theme='dark'] .dashboard-match-score {
+  background: #19243d !important;
+  border: 2px solid #4f46e5 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-match-score strong {
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .dashboard-match-score span {
+  color: #a5b4fc !important;
+}
