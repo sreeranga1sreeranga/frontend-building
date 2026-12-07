@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import OrbitalGlobe from "../components/OrbitalGlobe";
+import { useAuth } from "../context/AuthContext";
 
 const ORBIT_STAGES = [
   {
     id: "scan",
     code: "— 01 · ROLE SCAN",
     title: "Ask what role you want. Scan in seconds.",
-    copy: "Upload your resume, pick your target role, and immediately inspect present skills, missing skills, and concrete resume upgrades.",
+    copy: "Upload your formatted resume, pick your target role, and immediately inspect matched skills, priority gaps, and concrete ATS upgrades.",
     metricLabel: "SKILL ALIGNMENT",
     metricValue: "88%",
     rows: [
@@ -21,26 +22,26 @@ const ORBIT_STAGES = [
     id: "market",
     code: "— 02 · LIVE VACANCIES",
     title: "Real-world openings pop up when matched.",
-    copy: "When companies publish hiring drives across news, social feeds, or job boards matching your target role, alerts surface right in your workspace.",
+    copy: "Browse verified engineering, frontend, data/ML, and cloud roles with package bands, apply directly inside your workspace, and track status.",
     metricLabel: "OPENINGS DETECTED",
-    metricValue: "14 LIVE",
+    metricValue: "12+ LIVE",
     rows: [
-      { left: "Razorpay · SDE / Platform", sub: "Engineering Hiring Feed · 2h ago", right: "₹12L – ₹18L" },
-      { left: "Zoho · Full-Stack Developer", sub: "Talent Announcement · 5h ago", right: "₹7.5L – ₹12L" },
-      { left: "Freshworks · Product Engineer", sub: "Social Vacancy Alert · 9h ago", right: "₹9L – ₹15L" },
+      { left: "Razorpay · SDE / Platform", sub: "Company Hiring Feed · Bengaluru", right: "₹12L – ₹18L" },
+      { left: "Swiggy · Data & ML Engineer", sub: "LinkedIn Verified · Hybrid", right: "₹15L – ₹22L" },
+      { left: "Zerodha · Systems & Backend", sub: "Admin Upcoming Opening", right: "₹14L – ₹22L" },
     ],
   },
   {
     id: "admin",
     code: "— 03 · ADMIN TELEMETRY",
-    title: "Dedicated admin view for app & user scale.",
-    copy: "Separates platform operations from candidate tools: track registered users, active sessions, scan runs, engineering user counts, and merged companies.",
+    title: "Dedicated operations console for platform scale.",
+    copy: "Separates platform administration from candidate tools: manage users, publish upcoming openings, verify company outreach, and resolve user queries.",
     metricLabel: "REGISTERED USERS",
     metricValue: "148",
     rows: [
       { left: "Software Engineering Users", sub: "Segmented from resume & role data", right: "82 (55%)" },
-      { left: "Active Users & Scans", sub: "Live sessions and completed runs", right: "64 / 312" },
-      { left: "Connected & Merged Orgs", sub: "Partnered hiring & taxonomy feeds", right: "3 active" },
+      { left: "Jobs Applied Through Platform", sub: "Tracked live across verified companies", right: "312 runs" },
+      { left: "Company Outreach & Verification", sub: "Direct alerts & vacancy approvals", right: "3 active" },
     ],
   },
 ];
@@ -48,15 +49,16 @@ const ORBIT_STAGES = [
 export default function Landing() {
   const pageRef = useRef(null);
   const stageCardRef = useRef(null);
+  const { isAuthenticated, isAdmin } = useAuth();
   const [activeIndex, setActiveIndex] = useState(0);
   const [hemisphere, setHemisphere] = useState("daylight");
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
-        y: 24,
+        y: 22,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.78,
         stagger: 0.1,
         ease: "power3.out",
         clearProps: "transform",
@@ -69,12 +71,13 @@ export default function Landing() {
     if (!stageCardRef.current) return;
     gsap.fromTo(
       stageCardRef.current,
-      { x: 26, opacity: 0.25 },
+      { x: 24, opacity: 0.25 },
       { x: 0, opacity: 1, duration: 0.42, ease: "power2.out", clearProps: "transform" }
     );
   }, [activeIndex]);
 
   const currentStage = ORBIT_STAGES[activeIndex];
+  const workspaceRoute = isAdmin ? "/admin" : "/dashboard";
 
   return (
     <div ref={pageRef} className="orbit-shell">
@@ -89,12 +92,20 @@ export default function Landing() {
             </Link>
 
             <div className="orbit-nav-actions">
-              <Link to="/login" className="btn-orbit-ghost">
-                Sign in
-              </Link>
-              <Link to="/register" className="btn-orbit-primary">
-                Create account
-              </Link>
+              {isAuthenticated ? (
+                <Link to={workspaceRoute} className="btn-orbit-primary">
+                  Open {isAdmin ? "Admin Console" : "Workspace"}
+                </Link>
+              ) : (
+                <>
+                  <Link to="/login" className="btn-orbit-ghost">
+                    Sign in
+                  </Link>
+                  <Link to="/register" className="btn-orbit-primary">
+                    Create account
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </header>
@@ -110,16 +121,16 @@ export default function Landing() {
               land from a <span className="orbit-highlight">clearer orbit.</span>
             </h1>
             <p className="orbit-lead hero-stagger" style={{ marginTop: "20px" }}>
-              Pick the job role you want, see the exact skills you have and need, check realistic market
-              packages, and catch real-world openings as soon as companies post them.
+              Pick the job role you want, validate and scan your resume against real market benchmarks,
+              inspect package bands, and apply directly to curated openings.
             </p>
 
             <div
               className="hero-stagger"
               style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "28px" }}
             >
-              <Link to="/login" className="btn-orbit-primary">
-                Sign in to workspace
+              <Link to={isAuthenticated ? workspaceRoute : "/login"} className="btn-orbit-primary">
+                {isAuthenticated ? "Return to workspace" : "Sign in to workspace"}
               </Link>
               <Link to="/register" className="btn-orbit-ghost">
                 Create account
@@ -127,8 +138,9 @@ export default function Landing() {
             </div>
           </section>
 
-          {/* Sliding Stage Switcher + Glass Telemetry Card */}
+          {/* Sliding Stage Switcher + Smoked-Glass Telemetry Card */}
           <section
+            className="hero-stagger"
             style={{
               marginTop: "56px",
               display: "grid",
@@ -163,21 +175,21 @@ export default function Landing() {
 
               <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingTop: "4px" }}>
                 <span style={{ fontSize: "11px", color: "var(--text-muted)", marginRight: "4px" }}>
-                  GLOBE VIEW:
+                  HORIZON EXPOSURE:
                 </span>
                 <button
                   type="button"
                   onClick={() => setHemisphere("daylight")}
-                  className={`orbit-slide-tab ${hemisphere === "daylight" ? "is-active" : ""}`}
+                  className={`orbit-slide-tab ${hemisphere === "daylight" ? "is-cyan-active" : ""}`}
                 >
-                  01 — Daylight
+                  01 — Amber Horizon
                 </button>
                 <button
                   type="button"
                   onClick={() => setHemisphere("night")}
-                  className={`orbit-slide-tab ${hemisphere === "night" ? "is-active" : ""}`}
+                  className={`orbit-slide-tab ${hemisphere === "night" ? "is-cyan-active" : ""}`}
                 >
-                  02 — Night side
+                  02 — Deep Obsidian
                 </button>
               </div>
             </div>
@@ -192,10 +204,17 @@ export default function Landing() {
                   borderBottom: "1px solid var(--border-subtle)",
                 }}
               >
-                <span style={{ fontSize: "11px", letterSpacing: "0.14em", color: "var(--text-secondary)", fontWeight: 700 }}>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    letterSpacing: "0.14em",
+                    color: "var(--text-secondary)",
+                    fontWeight: 700,
+                  }}
+                >
                   {currentStage.metricLabel}
                 </span>
-                <span style={{ fontSize: "22px", fontWeight: 800, color: "var(--accent-bright)" }}>
+                <span style={{ fontSize: "22px", fontWeight: 800, color: "var(--accent-amber)" }}>
                   {currentStage.metricValue}
                 </span>
               </div>
@@ -204,20 +223,21 @@ export default function Landing() {
                 {currentStage.rows.map((row) => (
                   <div
                     key={row.left}
+                    className="orbit-subcard"
                     style={{
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
                       gap: "12px",
-                      padding: "12px 14px",
-                      borderRadius: "12px",
-                      background: "rgba(4, 7, 14, 0.65)",
-                      border: "1px solid rgba(148, 163, 184, 0.1)",
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: "13px", fontWeight: 600, color: "#f8fafc" }}>{row.left}</div>
-                      <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>{row.sub}</div>
+                      <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-primary)" }}>
+                        {row.left}
+                      </div>
+                      <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
+                        {row.sub}
+                      </div>
                     </div>
                     <span className="orbit-pill">{row.right}</span>
                   </div>

@@ -190,7 +190,7 @@ export default function Register() {
 
             <p style={{ marginTop: "20px", fontSize: "12px", color: "var(--text-secondary)", textAlign: "center" }}>
               Already registered?{" "}
-              <Link to="/login" style={{ color: "var(--accent-bright)", fontWeight: 600 }}>
+              <Link to="/login" style={{ color: "var(--accent-cyan-bright)", fontWeight: 600 }}>
                 Sign in
               </Link>
             </p>

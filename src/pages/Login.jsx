@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import OrbitalGlobe from "../components/OrbitalGlobe";
@@ -41,7 +41,7 @@ export default function Login() {
   const applySampleAccount = (sample) => {
     setForm({ email: sample.email, password: sample.password });
     setError("");
-    setStatusNote(`Loaded ${sample.label} credentials. Click "Sign in" or "Enter ${sample.role} preview".`);
+    setStatusNote(`Loaded ${sample.label} credentials. Click "Sign in" or "Open".`);
   };
 
   const handleQuickPreview = (sample) => {
@@ -59,7 +59,7 @@ export default function Login() {
     );
     setTimeout(() => {
       navigate(sample.route, { replace: true });
-    }, 350);
+    }, 300);
   };
 
   const handleSubmit = async (e) => {
@@ -132,7 +132,6 @@ export default function Login() {
             </Link>
             <div className="orbit-nav-actions">
               <Link to="/" className="btn-orbit-ghost">Home</Link>
-              <Link to="/admin" className="btn-orbit-ghost">Admin page</Link>
               <Link to="/register" className="btn-orbit-primary">Create account</Link>
             </div>
           </div>
@@ -142,11 +141,11 @@ export default function Login() {
           className="orbit-container"
           style={{ minHeight: "calc(100vh - 68px)", display: "grid", placeItems: "center", padding: "36px 20px" }}
         >
-          <div className="orbit-glass" style={{ width: "100%", maxWidth: "450px", padding: "30px" }}>
+          <div className="orbit-glass" style={{ width: "100%", maxWidth: "460px", padding: "30px" }}>
             <p className="orbit-eyebrow" style={{ marginBottom: "8px" }}>— ACCOUNT SIGN IN</p>
             <h1 style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.025em" }}>Sign in</h1>
             <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginTop: "6px" }}>
-              Logs in registered database users or sample check accounts for UI inspection.
+              Logs in registered database users or sample check accounts for candidate and admin workspaces.
             </p>
 
             {statusNote && (
@@ -156,9 +155,9 @@ export default function Login() {
                   marginTop: "14px",
                   padding: "10px 12px",
                   borderRadius: "10px",
-                  border: "1px solid rgba(96, 165, 250, 0.35)",
-                  background: "rgba(59, 130, 246, 0.12)",
-                  color: "#bfdbfe",
+                  border: "1px solid var(--border-cyan)",
+                  background: "var(--accent-cyan-soft)",
+                  color: "var(--accent-cyan-bright)",
                   fontSize: "12px",
                 }}
               >
@@ -219,7 +218,7 @@ export default function Login() {
               </button>
             </form>
 
-            {/* Sample credentials box for checking login & pages */}
+            {/* Sample credentials box */}
             <div
               style={{
                 marginTop: "20px",
@@ -234,11 +233,9 @@ export default function Login() {
                 {SAMPLE_ACCOUNTS.map((acc) => (
                   <div
                     key={acc.email}
+                    className="orbit-subcard"
                     style={{
                       padding: "10px 12px",
-                      borderRadius: "10px",
-                      background: "rgba(4, 7, 14, 0.7)",
-                      border: "1px solid var(--border-subtle)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
@@ -251,7 +248,7 @@ export default function Login() {
                         {acc.email} · {acc.password}
                       </div>
                     </div>
-                    <div style={{ display: "flex", gap: "6px", shrink: 0 }}>
+                    <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
                       <button
                         type="button"
                         onClick={() => applySampleAccount(acc)}
@@ -276,7 +273,7 @@ export default function Login() {
 
             <p style={{ marginTop: "18px", fontSize: "12px", color: "var(--text-secondary)", textAlign: "center" }}>
               New user?{" "}
-              <Link to="/register" style={{ color: "var(--accent-bright)", fontWeight: 600 }}>
+              <Link to="/register" style={{ color: "var(--accent-cyan-bright)", fontWeight: 600 }}>
                 Create account
               </Link>
             </p>
